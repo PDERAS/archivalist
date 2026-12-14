@@ -2,6 +2,20 @@
 
 All notable changes to `archivalist` will be documented in this file
 
+## 3.0.0 - 2026-12-14
+
+### Added
+
+-   Added support for Laravel 11.x, 12.x and 13.x
+
+### Fixed
+
+-   `HasArchives` no longer calls `observe()` while the model is booting, which throws a `LogicException` on Laravel 13. The `ArchiveObserver@updating` listener is now registered directly
+
+### Changed
+
+-   Test suite upgraded to Orchestra Testbench 9 to 11 and Pest 2 to 4 (requires PHP 8.2+, or 8.3+ for Laravel 13)
+
 # 1.0.0 - 2021-22-10
 
 -   Added PSR-4 Autoloader support to a new major version
