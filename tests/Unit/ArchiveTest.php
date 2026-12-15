@@ -6,8 +6,8 @@ use Pderas\Archivalist\Tests\Models\Post;
 it('Creates model without archives', function () {
     $post = tap(new Post)->save();
 
-    assertEquals(Post::count(), 1);
-    assertEquals($post->archives()->count(), 0);
+    expect(Post::count())->toEqual(1);
+    expect($post->archives()->count())->toEqual(0);
 });
 
 it('Updates to model saves archive', function () {
@@ -15,8 +15,8 @@ it('Updates to model saves archive', function () {
     $post->title = 'Test';
     $post->save();
 
-    assertEquals(Post::count(), 1);
-    assertEquals($post->archives()->count(), 1);
+    expect(Post::count())->toEqual(1);
+    expect($post->archives()->count())->toEqual(1);
 });
 
 it('First archive saves original model value', function () {
@@ -27,8 +27,8 @@ it('First archive saves original model value', function () {
     $post->title = 'second';
     $post->save();
 
-    assertEquals(Post::first()->title, 'second');
-    assertEquals($post->archives()->first()->data->title, 'first');
+    expect(Post::first()->title)->toEqual('second');
+    expect($post->archives()->first()->data->title)->toEqual('first');
 });
 
 it("retrieves the full history when asked", function () {
@@ -47,17 +47,17 @@ it("retrieves the full history when asked", function () {
 
     $history = $post->getHistory();
 
-    assertInstanceOf(Post::class, $history[0]);
-    assertEquals($history[0]->title, 'first');
-    assertEquals($history[0]->content, 'no content');
+    expect($history[0])->toBeInstanceOf(Post::class);
+    expect($history[0]->title)->toEqual('first');
+    expect($history[0]->content)->toEqual('no content');
 
-    assertInstanceOf(Post::class, $history[1]);
-    assertEquals($history[1]->title, 'second');
-    assertEquals($history[1]->content, 'some content');
+    expect($history[1])->toBeInstanceOf(Post::class);
+    expect($history[1]->title)->toEqual('second');
+    expect($history[1]->content)->toEqual('some content');
 
-    assertInstanceOf(Post::class, $history[2]);
-    assertEquals($history[2]->title, 'third');
-    assertEquals($history[2]->content, 'a lot of content');
+    expect($history[2])->toBeInstanceOf(Post::class);
+    expect($history[2]->title)->toEqual('third');
+    expect($history[2]->content)->toEqual('a lot of content');
 });
 
 it("Follows a complex history tree", function () {
@@ -78,21 +78,21 @@ it("Follows a complex history tree", function () {
 
     $history = $post->getHistory();
 
-    assertInstanceOf(Post::class, $history[0]);
-    assertEquals($history[0]->title, 'first');
-    assertEquals($history[0]->content, '');
+    expect($history[0])->toBeInstanceOf(Post::class);
+    expect($history[0]->title)->toEqual('first');
+    expect($history[0]->content)->toEqual('');
 
-    assertInstanceOf(Post::class, $history[1]);
-    assertEquals($history[1]->title, 'first');
-    assertEquals($history[1]->content, 'some content');
+    expect($history[1])->toBeInstanceOf(Post::class);
+    expect($history[1]->title)->toEqual('first');
+    expect($history[1]->content)->toEqual('some content');
 
-    assertInstanceOf(Post::class, $history[2]);
-    assertEquals($history[2]->title, 'third');
-    assertEquals($history[2]->content, 'a lot of content');
+    expect($history[2])->toBeInstanceOf(Post::class);
+    expect($history[2]->title)->toEqual('third');
+    expect($history[2]->content)->toEqual('a lot of content');
 
-    assertInstanceOf(Post::class, $history[3]);
-    assertEquals($history[3]->title, 'forth');
-    assertEquals($history[3]->content, 'a lot of content');
+    expect($history[3])->toBeInstanceOf(Post::class);
+    expect($history[3]->title)->toEqual('forth');
+    expect($history[3]->content)->toEqual('a lot of content');
 });
 
 it("exposes a mass assignment update proxy on the facade", function () {
@@ -113,17 +113,17 @@ it("exposes a mass assignment update proxy on the facade", function () {
         ->update(['title' => 'New Title']);
 
     $history = Post::find(2)->getHistory();
-    assertInstanceOf(Post::class, $history[0]);
-    assertEquals($history[0]->title, 'Post: 2');
-    assertInstanceOf(Post::class, $history[1]);
-    assertEquals($history[1]->title, 'New Title');
+    expect($history[0])->toBeInstanceOf(Post::class);
+    expect($history[0]->title)->toEqual('Post: 2');
+    expect($history[1])->toBeInstanceOf(Post::class);
+    expect($history[1]->title)->toEqual('New Title');
 
 
     $history = Post::find(3)->getHistory();
-    assertInstanceOf(Post::class, $history[0]);
-    assertEquals($history[0]->title, 'Post: 3');
-    assertInstanceOf(Post::class, $history[1]);
-    assertEquals($history[1]->title, 'New Title');
+    expect($history[0])->toBeInstanceOf(Post::class);
+    expect($history[0]->title)->toEqual('Post: 3');
+    expect($history[1])->toBeInstanceOf(Post::class);
+    expect($history[1]->title)->toEqual('New Title');
 });
 
 it('doesnt archive $hidden attributes', function () {
@@ -142,15 +142,15 @@ it('doesnt archive $hidden attributes', function () {
 
     $history = Post::first()->getHistory();
 
-    assertEquals($history[0]->title, 'first');
-    assertEquals($history[0]->secret, null);
+    expect($history[0]->title)->toEqual('first');
+    expect($history[0]->secret)->toEqual(null);
 
-    assertEquals($history[1]->title, 'second');
-    assertEquals($history[1]->secret, null);
+    expect($history[1]->title)->toEqual('second');
+    expect($history[1]->secret)->toEqual(null);
 
     // The final model in history is the current 'active' model
-    assertEquals($history[2]->title, 'third');
-    assertEquals($history[2]->secret, 'not here');
+    expect($history[2]->title)->toEqual('third');
+    expect($history[2]->secret)->toEqual('not here');
 });
 
 
@@ -176,6 +176,6 @@ it('never archives when only hidden attributes change', function () {
     $post->secret = 'archived';
     $post->save();
 
-    assertEquals(Post::count(), 1);
-    assertEquals($post->archives()->count(), 2);
+    expect(Post::count())->toEqual(1);
+    expect($post->archives()->count())->toEqual(2);
 });

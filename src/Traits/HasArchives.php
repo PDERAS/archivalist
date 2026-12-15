@@ -32,7 +32,7 @@ trait HasArchives
     public static function bootHasArchives(): void
     {
         $model = self::class;
-        $model::observe(ArchiveObserver::class);
+        $model::updating(ArchiveObserver::class . '@updating');
     }
 
     /**
